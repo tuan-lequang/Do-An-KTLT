@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventory Manager - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='inv/inv_dashboard.css') }}" />
+</head>
+<body>
+    <div class="inv-app-container">
+        <aside class="menu-sidebar">
+            <div class="logo-top">
+                <img src="{{ url_for('static', filename='img/img_lemonade.png') }}" class="sidebar-lemon">
+                <img src="{{ url_for('static', filename='img/lemonade_logo.png') }}" class="brand-name-img" alt="LEMONADE">
+            </div>
+
+            <nav class="sidemenu">
+                <a href="/inv/dashboard" class="nav-item active">
+                    <img src="{{ url_for('static', filename='img/inventory/ic_dashboard.svg') }}"> Dashboard
+                </a>
+                <a href="/inv/products" class="nav-item">
+                    <img src="{{ url_for('static', filename='img/inventory/ic_product_list.svg') }}"> Product List
+                </a>
+                <a href="/inv/suppliers" class="nav-item">
+                    <img src="{{ url_for('static', filename='img/inventory/ic_supplier.svg') }}"> Supplier
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="/login" class="nav-item-logout">
+                    <img src="{{ url_for('static', filename='img/ic_sign_out.svg') }}"> Sign Out
+                </a>
+                <img class="lemonade-logo-bottom" src="{{ url_for('static', filename='img/lemonade_logo.png') }}">
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header-fixed">
+                <h1 class="header-title">Inventory Manager</h1>
+                <div class="header-right">
+                    <div class="search-box">
+                        <img src="{{ url_for('static', filename='img/ic_search.svg') }}" width="16">
+                        <input type="text" id="searchInput" onkeyup="filterAlerts()" placeholder="Search here...">
+                    </div>
+                    <div class="profile-right">
+                        <span class="email-bold">email: inventory@gmail.com</span>
+                        <img src="{{ url_for('static', filename='img/img_lemonade.png') }}" class="user-logo">
+                    </div>
+                </div>
+            </header>
+
+            <main class="scrollable-content">
+                <div class="overview-section">
+                    <div class="overview-header">
+                        <div>
+                            <h2>Inventory Overview</h2>
+                            <p>Daily Updates</p>
+                        </div>
+                        <button onclick="exportFile('/inv/export')" class="btn-export">
+                            <img src="{{ url_for('static', filename='img/ic_export.svg') }}"> Export
+                        </button>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card pink">
+                            <img src="{{ url_for('static', filename='img/inventory/ic_inv1.svg') }}" class="kpi-icon">
+                            <h3 class="kpi-val">{{ ov['TOTAL ITEMS'] }}</h3>
+                            <p class="kpi-label">Total Items</p>
+                        </div>
+                        <div class="kpi-card yellow">
+                            <img src="{{ url_for('static', filename='img/inventory/ic_inv2.svg') }}" class="kpi-icon">
+                            <h3 class="kpi-val">{{ ov['LOW STOCK'] }}</h3>
+                            <p class="kpi-label">Low Stock</p>
+                        </div>
+                        <div class="kpi-card green">
+                            <img src="{{ url_for('static', filename='img/inventory/ic_inv3.svg') }}" class="kpi-icon">
+                            <h3 class="kpi-val">{{ ov['EXPIRING'] }}</h3>
+                            <p class="kpi-label">Expiring</p>
+                        </div>
+                        <div class="kpi-card purple">
+                            <img src="{{ url_for('static', filename='img/inventory/ic_inv4.svg') }}" class="kpi-icon">
+                            <h3 class="kpi-val">{{ ov['SUPPLIERS'] }}</h3>
+                            <p class="kpi-label">Suppliers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h2 class="table-title">Low Stock Alert</h2>
+                    <div class="table-header">
+                        <div class="th-col" style="flex: 2; padding-left: 40px;">Product</div>
+                        <div class="th-col" style="flex: 1; text-align: center;">Stock</div>
+                        <div class="th-col" style="flex: 1; text-align: center;">Status</div>
+                    </div>
+
+                    <div class="table-body">
+                        {% for item in alerts %}
+                        <div class="searchable-row">
+                            <div class="td-col" style="flex: 2; padding-left: 40px;">{{ item.ProductName }}</div>
+                            <div class="td-col" style="flex: 1; text-align: center;">{{ item.Stock }}</div>
+                            <div style="flex: 1; text-align: center;">
+                                {% if item.Status == 'Out of Stock' %}
+                                    <span class="status-badge status-out">Out of Stock</span>
+                                {% elif item.Status == 'Critical' %}
+                                    <span class="status-badge status-critical">Critical</span>
+                                {% elif item.Status == 'Low Stock' %}
+                                    <span class="status-badge status-low">Low Stock</span>
+                                {% else %}
+                                    <span class="status-badge status-default">{{ item.Status }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </main>
+
+            <footer class="footer-fixed">
+                {% if is_admin %}
+                <a href="/dashboard" class="btn-back">
+                    <img src="{{ url_for('static', filename='img/ic_back.svg') }}" width="24">
+                    <span>Back</span>
+                </a>
+                {% else %}
+                <a class="btn-back" style="opacity: 0.4; cursor: not-allowed;" title="Chỉ CEO mới có quyền quay lại trang tổng quan">
+                    <img src="{{ url_for('static', filename='img/ic_back.svg') }}" width="24">
+                    <span>Back</span>
+                </a>
+                {% endif %}
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        function filterAlerts() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let rows = document.querySelectorAll(".searchable-row");
+            rows.forEach(row => { row.style.display = row.innerText.toLowerCase().includes(input) ? "flex" : "none"; });
+        }
+
+        async function exportFile(url) {
+            const res = await fetch(url);
+            const data = await res.json();
+            alert(data.message);
+        }
+    </script>
+</body>
+</html>

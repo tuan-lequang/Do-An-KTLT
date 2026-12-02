@@ -1,0 +1,184 @@
+/* =========================================
+   NỬA BÊN PHẢI: KHUNG CHỨA TOÀN BỘ (DECOR-SIDE)
+========================================= */
+
+.decor-side {
+    flex: 1; /* Tự động chiếm đúng 50% màn hình của layout cha */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Căn giữa theo chiều dọc */
+    align-items: center;     /* Căn giữa theo chiều ngang */
+    background-color: #fbc6d0; /* Màu nền hồng nhạt chanh sả */
+    height: 100vh; /* Cao vừa khít 100% cửa sổ trình duyệt */
+    box-sizing: border-box;
+    padding: 20px;
+    overflow-y: auto; /* Cho phép cuộn nếu màn hình máy tính quá nhỏ */
+}
+
+/* =========================================
+   PHẦN TIÊU ĐỀ VÀ LOGO
+========================================= */
+
+.welcome-text {
+    font-family: 'Lexend', sans-serif;
+    font-size: 20px; /* Thu nhỏ một chút cho tinh tế */
+    margin-bottom: 5px;
+    color: #1a1a1a;
+}
+
+.logo-wrapper {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-wrapper > span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 34px; /* Chữ logo to vừa phải */
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #1a1a1a;
+}
+
+.logo-wrapper > span > span {
+    color: #FFD700; /* Chữ O màu vàng */
+}
+
+/* =========================================
+   ICON VÀ LỜI NHẮN
+========================================= */
+
+.user-icon-wrapper {
+    width: 65px; /* Kích thước chuẩn không quá to */
+    height: 65px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.user-icon-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.instruction {
+    font-family: 'Lexend', sans-serif;
+    font-size: 13px;
+    margin-bottom: 25px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Khoảng cách giữa icon ! và chữ */
+}
+
+.instruction > span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #333;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* =========================================
+   FORM NHẬP LIỆU (Kiểm soát độ to ở đây)
+========================================= */
+
+.decor-side form {
+    width: 100%;
+    max-width: 320px; /* CHÌA KHÓA: Giới hạn độ rộng form để không bị bè ra */
+    font-family: 'Lexend', sans-serif;
+}
+
+.input-group {
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px; /* Cỡ chữ label gọn gàng */
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #1a1a1a;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 14px; /* Form thanh mảnh, không bị mập */
+    border-radius: 8px;
+    border: 1px solid #fff;
+    outline: none;
+    box-sizing: border-box;
+    font-family: 'Lexend', sans-serif;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #f08080;
+}
+
+/* Các ô không cho nhập liệu (Email, Password) */
+.input-group input[readonly] {
+    background-color: #fdfdfd;
+    color: #888;
+    border-color: transparent;
+}
+
+/* =========================================
+   CÁC NÚT BẤM (BUTTONS)
+========================================= */
+
+.button-group {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px; /* Cách xa form một chút cho thoáng */
+}
+
+.btn-confirm, .btn-logout {
+    flex: 1;
+    padding: 11px;
+    border-radius: 8px;
+    border: none;
+    background-color: #f08080;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Lexend', sans-serif;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    box-sizing: border-box;
+}
+
+.btn-confirm:hover, .btn-logout:hover {
+    background-color: #e06c6c;
+}
+
+/* =========================================
+   NỬA BÊN TRÁI: FORM LOG IN ĐƯỢC LÀM MỜ
+========================================= */
+
+.form-side input.input-item[disabled] {
+    background-color: #f9f9f9;
+    cursor: not-allowed;
+}
+
+.form-side .btn-submit[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form-side .link-text a {
+    pointer-events: none;
+    color: #ccc;
+}
